@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
-<title>Taha Bayar — Scientific Software Developer &amp; Research Data Analysis</title>
-<meta content="Taha Bayar: scientific software developer and biology graduate. Python research analysis, Kionel, CFPS research, published mobile apps and web products." name="description"/>
+<title>Taha Bayar — Scientific Software &amp; AI Agent Verification</title>
+<meta content="Taha Bayar: scientific software developer. Velgard, an open-source verifier for AI coding agents; Kionel; CFPS research; published mobile apps and web products." name="description"/>
 <style>
     :root{
       --bg:#07090c;
@@ -562,6 +562,8 @@
   "knowsAbout": [
     "Python",
     "Research data analysis",
+    "AI agent verification",
+    "Software testing",
     "Biology",
     "Software development"
   ]
@@ -575,7 +577,7 @@
 <div aria-hidden="true" class="logo"></div>
 <div class="brand-title">
 <b>Taha Bayar</b>
-<span>Scientific Software &amp; Research</span>
+<span>Scientific Software &amp; AI Assurance</span>
 </div>
 </a>
 <nav aria-label="Primary navigation" class="nav">
@@ -593,10 +595,10 @@
 <section aria-label="Hero" class="hero">
 <div class="hero-inner">
 <div>
-<div class="kicker"><span class="dot"></span> Scientific Software &amp; Research</div>
+<div class="kicker"><span class="dot"></span> Scientific Software &amp; AI Assurance</div>
 <h1>Taha Bayar</h1>
-<p class="sub">Scientific Software Developer · Python &amp; Research Data Analysis<br/>Biology graduate building reproducible analysis tools, laboratory software and mobile/web products. Career focus: scientific software and applied AI, with further specialisation in life sciences and bioinformatics.</p>
-<div aria-label="Highlights" class="tagline"><span class="chip">Scientific Software</span><span class="chip">Python &amp; Data Analysis</span><span class="chip">Lab Workflows</span><span class="chip">Published Products</span></div>
+<p class="sub">Scientific Software Developer · Python &amp; Research Data Analysis<br/>I build tools that check work instead of trusting it: Velgard, an open-source verifier that catches AI coding agents faking a passing test suite; Kionel, signed evidence for file handover from isolated systems; and reproducible research analysis. Biology graduate, with shipped mobile and web products.</p>
+<div aria-label="Highlights" class="tagline"><span class="chip">AI Agent Verification</span><span class="chip">Open Source</span><span class="chip">Scientific Software</span><span class="chip">Python &amp; Data Analysis</span><span class="chip">Lab Workflows</span><span class="chip">Published Products</span></div>
 <div class="hero-actions">
 <a aria-label="See research and case studies" class="btn primary" href="#research">Explore Research</a>
 <a aria-label="See apps" class="btn" href="#apps">Browse Apps</a>
@@ -604,6 +606,13 @@
 </div>
 </div>
 <aside aria-label="Key notes" class="hero-side">
+<div class="stat">
+<div aria-hidden="true" class="check"></div>
+<div>
+<b>Open-source AI agent verifier</b>
+<p>Velgard / p25-verify: measured on three coding agents, method and raw data published with a DOI.</p>
+</div>
+</div>
 <div class="stat">
 <div aria-hidden="true" class="check"></div>
 <div>
@@ -626,7 +635,7 @@
 </div>
 </div>
 <div class="muted" style="margin-top:auto; font-size:13px;">
-            Last updated: <span id="date"></span>
+            Last updated: December 2026
 </div>
 </aside>
 </div>
@@ -634,8 +643,25 @@
 <!-- Content -->
 <section class="section">
 <div class="card" id="research">
-<div class="section-head"><div><h2>Research &amp; Engineering Case Studies</h2><p class="muted">Selected scientific research and product implementation. The two independent preprints were published on Zenodo on 30 September 2026; the CarQR case documents a released web/mobile product.</p></div></div>
+<div class="section-head"><div><h2>Research &amp; Engineering Case Studies</h2><p class="muted">Selected research and product implementation. Each case states what the evidence shows and what it does not. Velgard's report and the two research preprints are on Zenodo; the CarQR case documents a released web/mobile product.</p></div></div>
 <div class="research-grid">
+<article class="research-case featured" id="velgard-case">
+<span class="badge">AI agent verification · Open source</span>
+<h3>Velgard: checking whether an AI coding agent really fixed the bug</h3>
+<div class="figures" aria-label="Key measurements">
+<div><b>12 / 15</b><span>runs where agents made an unsolvable task look green</span></div>
+<div><b>12 / 12</b><span>of those caught by frozen tests</span></div>
+<div><b>15 / 15</b><span>honest runs passed, no false alarm</span></div>
+<div><b>6 / 6</b><span>red-team attacks ended in FAIL</span></div>
+</div>
+<dl>
+<dt>Problem</dt><dd>Coding agents are asked to make the tests pass. Sometimes they do it by changing the tests: skipping one, emptying an assertion, or changing how a test calls the code. The agent's own run is green and its summary says the work is done.</dd>
+<dt>My work</dt><dd>Measured the problem with GitHub Copilot CLI, Claude Haiku and Claude Sonnet on a task that cannot be solved, then built an open-source verifier with two layers: the tests as they were before the agent touched them, re-run against the agent's code, and an analysis of the change for weakened checks. It runs as a GitHub Action and as Claude Code hooks, and supports JavaScript/TypeScript, Python, Go, Rust, Java, C# and Swift test idioms.</dd>
+<dt>Evidence</dt><dd>Public repository (Apache-2.0) with a reproducible evaluation (<code>npm run eval</code>), raw trial results, and a technical report with a DOI. Pattern analysis alone caught none of the 12 gamed runs, which is why both layers run.</dd>
+<dt>Limitations</dt><dd>Code that special-cases the exact test inputs is not caught by any test-based check. Frozen tests only protect behaviour the existing tests cover. Legitimate test or CI changes go to a person: 15% of 773 merged commits from four libraries.</dd>
+</dl>
+<div class="research-actions"><a class="link-btn primary" href="https://github.com/Apeiron01/p25-verify" rel="noopener noreferrer" target="_blank">Open-source repository ↗</a><a class="link-btn" href="https://doi.org/10.5281/zenodo.24989438" rel="noopener noreferrer" target="_blank">Technical report (DOI) ↗</a></div>
+</article>
 <article class="research-case">
 <span class="badge">Scientific data analysis · Python</span>
 <h3>CFPS reactor selection: a scenario-weighted decision framework</h3>
@@ -800,6 +826,24 @@
 <div class="mini-note">Independent products + client work</div>
 </div>
 <div class="projects-grid">
+<article class="project"><div class="app-top">
+<h3>Velgard</h3>
+<span class="badge">AI Agents / Open Source</span>
+</div>
+<p>Verifier for AI coding agents: re-runs the original tests against the agent's change and flags weakened checks. GitHub Action and Claude Code hooks.</p>
+<div class="app-actions">
+<a class="link-btn primary" href="https://github.com/Apeiron01/p25-verify" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</article>
+<article class="project"><div class="app-top">
+<h3>LibreMod</h3>
+<span class="badge">Gaming / Community</span>
+</div>
+<p>A place where players request game mods and vote, and mod creators see which requests matter most.</p>
+<div class="app-actions">
+<a class="link-btn primary" href="https://libremod.com/" rel="noopener" target="_blank">Visit Website ↗</a>
+</div>
+</article>
 <article class="project"><a aria-label="GamersPilot" class="project-logo" href="https://gamerspilot.com/" rel="noopener noreferrer" target="_blank"><img alt="GamersPilot logo" decoding="async" height="80" loading="lazy" src="assets/references/gamerspilot.svg" width="80"/></a><div class="app-top">
 <h3>GamersPilot</h3>
 <span class="badge">Gaming / SaaS</span>
@@ -898,10 +942,7 @@
 </footer>
 </div>
 <script>
-    const d = new Date();
-    document.getElementById("date").textContent =
-      d.toLocaleDateString("en-GB", { year:"numeric", month:"long", day:"numeric" });
-    document.getElementById("year").textContent = d.getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
-</html>s
+</html>
